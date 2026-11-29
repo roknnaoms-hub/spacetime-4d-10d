@@ -24,7 +24,7 @@ button.preset,.pair-btn{line-height:1.2;border:0;border-radius:6px;background:tr
 button.preset[aria-pressed=true],.pair-btn[aria-pressed=true]{background:#fff;color:#142e33;box-shadow:0 1px 3px #1e39352d}
 .legend{gap:16px;font-size:.87rem;color:#3a5152}.legend span{display:inline-flex;align-items:center;gap:7px}
 .a-shape{width:13px;height:13px;border:2px solid #00766e;border-radius:100%;display:inline-block}.b-shape{width:9px;height:9px;background:#92570a;display:inline-block;transform:rotate(45deg)}
-.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px}
 .panel,.editor,.notes{border:1px solid var(--line);border-radius:13px;background:var(--card);overflow:hidden}
 .panel-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 20px 12px}
 .panel-head h2{font-size:1.32rem;letter-spacing:-.05em;line-height:1.4}.panel-head p{font-size:.88rem;color:var(--muted)}
@@ -66,8 +66,8 @@ noscript{display:block;background:#fff1c9;padding:14px}
 @media(max-width:690px){.bar-in,main,footer>div{width:calc(100% - 26px)}.bar-in{min-height:48px}nav{gap:12px}nav a{font-size:.76rem}.hero{padding:20px 0 10px}.hero h1{font-size:clamp(1.65rem,6vw,2.3rem)}.hero p{font-size:.92rem}.panels{grid-template-columns:minmax(0,1fr);gap:12px}.drawing{height:auto;aspect-ratio:500/195;min-height:157px;max-height:235px}.toolbar{gap:9px;padding-bottom:11px}button.preset{font-size:.81rem;padding:8px 10px;min-height:38px}.panel-head{padding:10px 14px}.panel-head h2{font-size:1.14rem}.dim{font-size:1.75rem}.panel-bottom{min-height:72px}.verdict{padding:7px 13px}.part-head{display:block}.part-head p{margin-top:3px}.editor{padding:14px}.coord{display:flex;padding:7px 0}.coord[aria-pressed=true]{padding:6px 0}.coord .mini{width:41px;height:24px}.vals{font-size:.75rem}.edit-row{gap:5px 10px;grid-template-columns:1fr auto}.range-set{grid-row:2;grid-column:1/-1}.live-value{grid-row:1;grid-column:2}.step{width:44px;height:44px}.notes{padding:0 14px}.note-body{grid-template-columns:1fr}.legend{font-size:.8rem}.cap{max-width:80%}.panel-bottom .pair-btn{min-height:38px}.viewport .cap,.viewport .caption{font-size:.7rem}.notes summary{font-size:.94rem}}
 @media(max-width:380px){nav a:first-child{display:none}.hero h1{font-size:1.58rem}.coord-grid{gap:4px}.preset-group{width:100%;justify-content:space-between}button.preset{padding:7px 6px}.panel-head p,.section-note{font-size:.78rem}}
 
-.grav-control{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 24px;padding:15px 20px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
-.grav-control h2{font-size:1.05rem}.grav-control p,.grav-control small{color:var(--muted);font-size:.85rem}
+.grav-control{display:grid;gap:13px;padding:12px 16px 15px}.grav-control>div+div{border-top:1px solid var(--line);padding-top:10px}
+.grav-control h3{font-size:1rem}.grav-control p,.grav-control small{color:var(--muted);font-size:.85rem}
 .mass-head,.clock-head,.clock-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .mass-value,.clock-row output{font:600 .95rem var(--mono);color:var(--teal);white-space:nowrap}
 .mass-range{width:100%;height:34px;margin:0;accent-color:var(--teal);cursor:pointer}
@@ -75,19 +75,26 @@ noscript{display:block;background:#fff1c9;padding:14px}
 .clock-head{flex-wrap:wrap}.clock-row{margin-top:5px}.clock-row strong{min-width:1.1em}.clock-row .clock-r{min-width:72px;font:400 .78rem var(--mono);color:var(--muted)}
 .clock-track{flex:1;display:block;height:5px;background:#e7eeea;border-radius:9px;overflow:hidden}.clock-track i{height:100%;display:block;background:var(--teal)}.clock-row:last-of-type .clock-track i{background:#a76b20}
 .grav-control .clock-row output{width:4.5em;text-align:right}.clock-tip{margin-top:5px;font-size:.79rem}
-.geom-toggle{position:absolute;right:10px;top:7px;z-index:2;background:#173943;color:#e4f4ed;border:1px solid #62827f;border-radius:20px;padding:4px 12px;min-height:32px;font-size:.78rem}
-.geom-toggle:hover{background:#254952}.rel .viewport .caption{left:12px;right:auto}.gravity-legend{letter-spacing:0}
-@media(max-width:690px){.grav-control{grid-template-columns:minmax(0,1fr);padding:12px 14px;order:2;gap:12px}.panels .rel{order:1}.panels .str{order:3}.geom-toggle{right:6px;top:4px;font-size:.72rem;min-height:32px;padding:3px 9px}.rel .viewport .cap{left:9px;top:8px}.rel .viewport .caption{left:9px;font-size:.69rem}.mass-range{height:40px}}
-.rel .viewport{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:36px minmax(0,1fr) auto;height:240px}
-.rel .viewport .cap,.rel .viewport .geom-toggle,.rel .viewport .caption{position:static}
-.rel .viewport .cap{grid-area:1/1;align-self:center;margin-left:12px;max-width:none}
-.rel .viewport .geom-toggle{grid-area:1/2;align-self:center;justify-self:end;margin:3px 9px 0 4px}
-.rel .viewport .drawing{grid-area:2/1/3/3;width:100%;height:100%;min-height:0;max-height:none}
-.rel .viewport .caption{grid-area:3/1/4/3;padding:2px 12px 6px}
-@media(min-width:1500px){.rel .viewport{height:275px}}
-@media(min-width:691px) and (max-width:920px){.rel .viewport{height:206px}}
-@media(max-width:690px){.rel .viewport{height:216px}.rel .viewport .cap{margin-left:9px}.rel .viewport .caption{padding:3px 9px 7px}.rel .viewport .geom-toggle{margin-right:6px}}
-.str .viewport .caption{left:12px;right:12px;text-align:center;font-size:.84rem;line-height:1.35}
+.panel .viewport{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:242px}
+.panel .viewport .cap,.panel .viewport .caption{position:static;max-width:none;padding:6px 12px}
+.panel .viewport .drawing{width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto}
+.panel .viewport .caption{font-size:.78rem}
+.coordinates .viewport{background:radial-gradient(ellipse at 50% 66%,#214a59,#142c3a 78%)}
+.event-table{border-collapse:collapse;width:calc(100% - 32px);margin:0 16px 14px;font:normal .87rem/1.6 var(--mono);text-align:center}
+.event-table th,.event-table td{padding:3px 2px}
+.event-table thead{color:var(--muted);background:#eff4f1}
+.event-table th:first-child{text-align:left;padding-left:8px}
+.event-table tbody tr+tr{border-top:1px solid var(--line)}
+.event-table .changed-value{color:#80450a;font-weight:700}
+@media(min-width:691px) and (max-width:959px){
+  .panels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coordinates{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+  .coordinates .panel-head{grid-column:1/-1}
+  .coordinates .viewport{grid-column:1;grid-row:2/5}
+  .coordinates .verdict{align-self:end}
+}
+@media(max-width:690px){.panel .viewport{height:210px}.mass-range{height:40px}.grav-control{padding:12px 14px}}
+.str .viewport .caption{text-align:center;font-size:.84rem;line-height:1.35}
 .str .viewport .cap{max-width:none}.str .drawing text{paint-order:stroke;stroke:#202839;stroke-width:2px;stroke-linejoin:round}
 .str .result{border-top:1px solid var(--line);background:#f8faf8}
 .str .result .verdict{border:0;background:transparent}
@@ -95,40 +102,45 @@ noscript{display:block;background:#fff1c9;padding:14px}
 .coord-differences:empty{display:none}
 .coord-differences li{border-radius:5px;border:1px solid #ded4c4;background:#fffaf2;padding:3px 7px;color:#61411d;font-size:.86rem}
 .coord-differences b{padding-right:4px}
-@media(max-width:690px){.str .drawing{height:196px;max-height:none}.str .viewport .caption{font-size:.78rem}.coord-differences{padding:0 13px 9px}}
+@media(max-width:690px){.str .viewport .caption{font-size:.78rem}.coord-differences{padding:0 13px 9px}}
 @media(max-width:400px){.coord-grid{grid-template-columns:repeat(auto-fit,minmax(min(68px,100%),1fr))}}
 </style>
 </head>
 <body>
 <header class="bar"><div class="bar-in"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><g transform="translate(16 16) rotate(-32)" fill="none" stroke="#9bded4" stroke-width="1.3"><ellipse rx="14" ry="8"/><ellipse rx="7" ry="13"/><path d="M-13 1Q0-4 13 1"/></g></svg>시공간 비교 실험실</div><nav aria-label="탐색"><a href="#comparison">모형 비교</a><a href="#editor">좌표 조절</a><a href="#notes">모형 해설</a></nav></div></header>
 <main>
-<section class="hero"><h1>상대성이론과 초끈이론의 시공간</h1><p>중심 질량을 바꾸면 공간의 휘어짐과 시계의 속도가 어떻게 달라질까요? B의 좌표를 바꾸며 4차원과 10차원 모형을 비교해 보세요.</p></section>
+<section class="hero"><h1>상대성이론과 초끈이론의 시공간</h1><p>B의 좌표를 바꾸며 4차원 격자, 중력으로 휘어진 공간, 10차원 모형에서 A와 B가 어떻게 보이는지 비교해 보세요.</p></section>
 <noscript>좌표를 조작하려면 자바스크립트를 지원하는 브라우저에서 열어 주세요.</noscript>
 <div class="toolbar" id="comparison"><div class="preset-group" role="group" aria-label="비교 예시">
 <button type="button" class="preset" data-mode="inner" aria-pressed="true">내부 공간 차이</button><button type="button" class="preset" data-mode="time" aria-pressed="false">시각 차이</button><button type="button" class="preset" data-mode="space" aria-pressed="false">공간 위치 차이</button><button type="button" class="preset" data-mode="same" aria-pressed="false">모두 일치</button>
 </div><div class="legend"><span><i class="a-shape"></i>기준점 A</span><span><i class="b-shape"></i>조절점 B</span></div></div>
-<section class="panels" aria-label="두 시공간 모형">
-<article class="panel rel"><header class="panel-head"><div><h2>일반상대성이론</h2><p>구대칭 질량 주위의 4차원 시공간</p></div><div class="dim" aria-label="4차원">4D</div></header>
-<figure class="viewport"><div class="cap"><i></i><span id="spaceTitle">공간 곡률 · 슈바르츠실트 단면</span></div><button class="geom-toggle" type="button" id="geomToggle" aria-label="공간 좌표 격자 보기" aria-pressed="false">좌표 격자 보기</button><svg id="spacePlot" class="drawing" role="img" viewBox="0 0 480 228" aria-label="중심 질량 주위의 휘어진 공간 단면"></svg><figcaption id="spaceCaption" class="caption">같은 시각의 공간 단면 · 높이는 휘어짐을 표시합니다.</figcaption></figure>
-<div class="panel-bottom"><div class="small-row"><strong>좌표시간 t</strong><span id="timeRead"></span></div><svg id="timePlot" class="ruler" role="img" viewBox="0 0 410 48" aria-label="두 사건의 시간 좌표"></svg></div>
-<div class="verdict"><span>4개 좌표 비교</span><strong id="fourStatus"></strong></div></article>
-<article class="panel str"><header class="panel-head"><div><h2>초끈이론</h2><p>같은 4차원 시공간 + 내부 공간 6차원</p></div><div class="dim" aria-label="10차원">10D</div></header>
+<section class="panels" aria-label="세 가지 시공간 시각화">
+<article class="panel coordinates" aria-labelledby="coordinatesTitle"><header class="panel-head"><div><h2 id="coordinatesTitle">4차원 좌표</h2><p>특수상대성이론 · 평탄한 시공간</p></div><div class="dim" aria-label="4차원">4D</div></header>
+<figure class="viewport"><div class="cap"><i></i>공간 위치 · x, y, z</div><svg id="spacePlot" class="drawing" role="img" viewBox="0 0 480 228" aria-label="두 사건의 3차원 공간 위치"></svg><figcaption class="caption">격자 한 칸 = 1 m</figcaption></figure>
+<div class="panel-bottom"><div class="small-row"><strong>시간축 t</strong><span id="timeRead"></span></div><svg id="timePlot" class="ruler" role="img" viewBox="0 0 410 48" aria-label="두 사건의 시간 좌표"></svg></div>
+<table class="event-table" aria-label="사건 A와 B의 4차원 좌표"><thead><tr><th scope="col">사건</th><th scope="col">t (s)</th><th scope="col">x (m)</th><th scope="col">y (m)</th><th scope="col">z (m)</th></tr></thead><tbody id="eventRows"></tbody></table>
+<div class="verdict"><span>4차원 전체 판정</span><strong id="fourStatus"></strong></div></article>
+<article class="panel rel" aria-labelledby="gravityTitle"><header class="panel-head"><div><h2 id="gravityTitle">중력에 의한 공간 곡률</h2><p>일반상대성이론 · 슈바르츠실트 모형</p></div><div class="dim" aria-label="4차원">4D</div></header>
+<figure class="viewport"><div class="cap"><i></i><span id="gravitySurfaceTitle">공간 곡률 · 슈바르츠실트 단면</span></div><svg id="gravityPlot" class="drawing" role="img" viewBox="0 0 480 228" aria-label="중심 질량 주위의 휘어진 공간 단면"></svg><figcaption id="gravityCaption" class="caption">같은 시각의 공간 단면 · 높이는 휘어짐을 표시합니다.</figcaption></figure>
+<section class="grav-control" aria-label="중력과 시계 실험">
+<div><div class="mass-head"><h3><label for="massRange">중심 질량 조절</label></h3><output id="massValue" class="mass-value" for="massRange"></output></div><p>질량을 키우면 슈바르츠실트 반지름 rₛ도 커집니다.</p>
+<input id="massRange" class="mass-range" type="range" min="0" max="1.8" step="0.1" value="1.5" aria-describedby="massEnds"><div id="massEnds" class="mass-ends"><span>0 m · 평탄한 공간</span><span>rₛ = 1.8 m</span></div></div>
+<div><div class="clock-head"><h3>중력에 의한 시간 지연</h3><small>무한히 먼 기준 시계가 1초 갈 때</small></div>
+<div class="clock-row"><strong>A</strong><span class="clock-r" id="clockRadiusA"></span><span class="clock-track" aria-hidden="true"><i id="barA"></i></span><output id="clockA" aria-label="A 위치의 정지 시계 경과시간"></output></div>
+<div class="clock-row"><strong>B</strong><span class="clock-r" id="clockRadiusB"></span><span class="clock-track" aria-hidden="true"><i id="barB"></i></span><output id="clockB" aria-label="B 위치의 정지 시계 경과시간"></output></div>
+<p class="clock-tip">‘공간 위치 차이’를 선택하면 서로 다른 반지름의 시계를 비교할 수 있습니다.</p></div></section>
+</article>
+<article class="panel str" aria-labelledby="stringTitle"><header class="panel-head"><div><h2 id="stringTitle">초끈이론의 10차원</h2><p>같은 4차원 시공간 + 내부 공간 6차원</p></div><div class="dim" aria-label="10차원">10D</div></header>
 <figure class="viewport"><div class="cap"><i></i><span id="torusCap">내부 공간 · u₁, u₂</span></div><svg id="torusPlot" class="drawing" role="img" viewBox="0 0 480 228" aria-label="내부 좌표 두 개의 토러스 투시도"></svg><figcaption class="caption" id="pairReadout"></figcaption></figure>
 <div class="panel-bottom"><div class="small-row"><strong>표시할 내부 좌표 쌍</strong></div><div class="pairbar" role="group" aria-label="토러스에 표시할 두 좌표"><button class="pair-btn" data-pair="0" type="button" aria-pressed="true">u₁ · u₂</button><button class="pair-btn" data-pair="1" type="button" aria-pressed="false">u₃ · u₄</button><button class="pair-btn" data-pair="2" type="button" aria-pressed="false">u₅ · u₆</button></div></div>
 <div class="result"><div class="verdict"><span>10차원 전체 판정</span><strong id="tenStatus"></strong></div>
 <ul class="coord-differences" id="differentAxes" aria-label="값이 다른 좌표와 A, B의 값"></ul></div></article>
-<section class="grav-control" aria-label="중력과 시계 실험">
-<div><div class="mass-head"><h2><label for="massRange">중심 질량 조절</label></h2><output id="massValue" class="mass-value" for="massRange"></output></div><p>질량을 키우면 슈바르츠실트 반지름 rₛ도 커집니다.</p>
-<input id="massRange" class="mass-range" type="range" min="0" max="1.8" step="0.1" value="1.5" aria-describedby="massEnds"><div id="massEnds" class="mass-ends"><span>0 m · 평탄한 공간</span><span>rₛ = 1.8 m</span></div></div>
-<div><div class="clock-head"><h2>중력에 의한 시간 지연</h2><small>무한히 먼 기준 시계가 1초 갈 때</small></div>
-<div class="clock-row"><strong>A</strong><span class="clock-r" id="clockRadiusA"></span><span class="clock-track" aria-hidden="true"><i id="barA"></i></span><output id="clockA" aria-label="A 위치의 정지 시계 경과시간"></output></div>
-<div class="clock-row"><strong>B</strong><span class="clock-r" id="clockRadiusB"></span><span class="clock-track" aria-hidden="true"><i id="barB"></i></span><output id="clockB" aria-label="B 위치의 정지 시계 경과시간"></output></div>
-<p class="clock-tip">‘공간 위치 차이’를 선택하면 서로 다른 반지름의 시계를 비교할 수 있습니다.</p></div></section></section>
+</section>
 <section class="editor" id="editor"><header class="part-head"><h2>좌표 조절</h2><p>좌표를 선택해 B의 값을 바꾸세요. 숫자는 A / B 순서입니다.</p></header>
 <div class="coord-grid" id="coordGrid" role="group" aria-label="열 개의 좌표 중 하나 선택"></div>
 <div class="edit-row"><div class="edit-label"><label id="rangeLabel" for="coordRange"></label><span id="rangeBounds"></span></div><div class="range-set"><button id="decrease" class="step" aria-label="한 단계 감소" type="button">−</button><input id="coordRange" type="range" min="0" max="360" step="15" value="120"><button id="increase" class="step" aria-label="한 단계 증가" type="button">+</button></div><output id="liveValue" for="coordRange" class="live-value"></output></div>
 <p id="feedback" class="feedback" aria-live="polite" aria-atomic="true"></p></section>
-<details id="notes" class="notes"><summary>모형 해설 · 공간의 휘어짐, 시계, 추가 6차원</summary><div class="note-body"><section><h3>세 시점에서 기록한 항적</h3><p>함정의 위치를 1분 간격으로 세 번 기록하면 위치값은 9개입니다. 각 시점의 위치를 같은 세 공간축 x, y, z에서 읽습니다. 기준 시각까지 포함해 기록값이 10개여도, 한 사건은 여전히 좌표 4개로 지정합니다.</p></section><section><h3>같은 시각과 위치에 대응하는 내부 공간</h3><p>‘내부 공간 차이’를 선택하면 두 점의 t, x, y, z가 일치합니다. 내부 각도 u₁만 다르므로, 4차원에 투영하면 겹치고 10차원 모형에서는 구별됩니다.</p></section><section><h3>공간의 휘어짐을 읽는 법</h3><p>회전하지 않는 구대칭 블랙홀의 바깥 진공에 슈바르츠실트 해를 적용했습니다. 한 시각에 질량 중심과 A·B의 공간 위치를 지나는 단면을 그립니다. 표면의 높이 h = 2√[rₛ(r − rₛ)]는 그 단면의 거리 관계를 나타내는 보조 좌표입니다. 안쪽 테두리는 그릴 수 있는 바깥 단면의 경계 r = rₛ입니다. 시간은 별도의 좌표시간 t와 정지 시계의 고유시간으로 표시합니다.</p></section><section><h3>반지름과 시계 읽기</h3><p>rₛ = 2GM/c²이고, 반지름 r에서 정지한 시계는 먼 곳의 1초 동안 √(1 − rₛ/r)초를 기록합니다. r은 둘레가 2πr인 원의 반지름입니다. 이 예시의 질량 중심은 좌표 격자의 (−4, 0, 1) m이며 모든 조절점은 rₛ 바깥에 있습니다. 좌표 격자의 x, y, z는 위치를 지정하는 표지입니다. 단면 그림에는 두 위치의 반지름과 중심에서 본 두 방향의 끼인각을 보존했습니다.</p></section><section><h3>토러스 그림 읽기</h3><p>여섯 개의 원형 좌표를 곱한 내부 공간 T⁶을 예시로 택했습니다. 토러스에는 선택한 두 각도만 나타나며, 0°와 360°는 같은 각도입니다. 두 각도가 일치해도 다른 좌표가 다르면 A와 B의 토러스를 나란히 표시합니다. 이때 두 그림 사이의 간격은 실제 거리를 뜻하지 않습니다. ‘10차원 전체 판정’에서 서로 다른 좌표와 그 값을 확인할 수 있습니다. 내부 공간의 실제 존재와 모양은 실험으로 확인되지 않았습니다.</p></section><div class="citations"><strong>참고 자료</strong><a href="https://www.mpe.mpg.de/~ste/lecture/notes-2024-11-25.pdf" target="_blank" rel="noopener">막스플랑크 연구소 · 공간 단면, 식 202</a><a href="https://download.itp3.uni-stuttgart.de/scripts/RT_PUB.pdf" target="_blank" rel="noopener">슈투트가르트대 · 정지 시계, 식 13.27</a><a href="https://www.einstein-online.info/en/spacetime/" target="_blank" rel="noopener">막스플랑크 연구소 · 시공간</a><a href="https://indico.cern.ch/event/1254879/contributions/5331059/attachments/2674242/4671273/CERN-SummerSchool-2023.pdf" target="_blank" rel="noopener">CERN · 끈이론의 콤팩트화, 30쪽</a><a href="https://www.maths.ox.ac.uk/groups/mathematical-physics/research-areas/calabi-yau-manifolds-and-particle-physics" target="_blank" rel="noopener">옥스퍼드대 · 내부 공간의 기하</a></div></div></details>
+<details id="notes" class="notes"><summary>모형 해설 · 공간의 휘어짐, 시계, 추가 6차원</summary><div class="note-body"><section><h3>4차원 좌표 읽기</h3><p>첫 화면은 평탄한 시공간의 한 관성계에서 본 두 사건을 표시합니다. 격자는 공간 위치 (x, y, z)를, 시간축은 사건이 일어난 시각 t를 나타냅니다. 같은 위치에서도 시각이 다르면 서로 다른 사건입니다.</p></section><section><h3>세 시점에서 기록한 항적</h3><p>함정의 위치를 1분 간격으로 세 번 기록하면 위치값은 9개입니다. 각 시점의 위치를 같은 세 공간축 x, y, z에서 읽습니다. 기준 시각까지 포함해 기록값이 10개여도, 한 사건은 여전히 좌표 4개로 지정합니다.</p></section><section><h3>같은 시각과 위치에 대응하는 내부 공간</h3><p>‘내부 공간 차이’를 선택하면 두 점의 t, x, y, z가 일치합니다. 내부 각도 u₁만 다르므로, 4차원에 투영하면 겹치고 10차원 모형에서는 구별됩니다.</p></section><section><h3>공간의 휘어짐을 읽는 법</h3><p>회전하지 않는 구대칭 블랙홀의 바깥 진공에 슈바르츠실트 해를 적용했습니다. 한 시각에 질량 중심과 A·B의 공간 위치를 지나는 단면을 그립니다. 표면의 높이 h = 2√[rₛ(r − rₛ)]는 그 단면의 거리 관계를 나타내는 보조 좌표입니다. 안쪽 테두리는 그릴 수 있는 바깥 단면의 경계 r = rₛ입니다. 시간은 별도의 좌표시간 t와 정지 시계의 고유시간으로 표시합니다.</p></section><section><h3>반지름과 시계 읽기</h3><p>rₛ = 2GM/c²이고, 반지름 r에서 정지한 시계는 먼 곳의 1초 동안 √(1 − rₛ/r)초를 기록합니다. r은 둘레가 2πr인 원의 반지름입니다. 이 예시의 질량 중심은 좌표 격자의 (−4, 0, 1) m이며 모든 조절점은 rₛ 바깥에 있습니다. 좌표 격자의 x, y, z는 위치를 지정하는 표지입니다. 단면 그림에는 두 위치의 반지름과 중심에서 본 두 방향의 끼인각을 보존했습니다.</p></section><section><h3>토러스 그림 읽기</h3><p>여섯 개의 원형 좌표를 곱한 내부 공간 T⁶을 예시로 택했습니다. 토러스에는 선택한 두 각도만 나타나며, 0°와 360°는 같은 각도입니다. 두 각도가 일치해도 다른 좌표가 다르면 A와 B의 토러스를 나란히 표시합니다. 이때 두 그림 사이의 간격은 실제 거리를 뜻하지 않습니다. ‘10차원 전체 판정’에서 서로 다른 좌표와 그 값을 확인할 수 있습니다. 내부 공간의 실제 존재와 모양은 실험으로 확인되지 않았습니다.</p></section><div class="citations"><strong>참고 자료</strong><a href="https://www.mpe.mpg.de/~ste/lecture/notes-2024-11-25.pdf" target="_blank" rel="noopener">막스플랑크 연구소 · 공간 단면, 식 202</a><a href="https://download.itp3.uni-stuttgart.de/scripts/RT_PUB.pdf" target="_blank" rel="noopener">슈투트가르트대 · 정지 시계, 식 13.27</a><a href="https://www.einstein-online.info/en/spacetime/" target="_blank" rel="noopener">막스플랑크 연구소 · 시공간</a><a href="https://indico.cern.ch/event/1254879/contributions/5331059/attachments/2674242/4671273/CERN-SummerSchool-2023.pdf" target="_blank" rel="noopener">CERN · 끈이론의 콤팩트화, 30쪽</a><a href="https://www.maths.ox.ac.uk/groups/mathematical-physics/research-areas/calabi-yau-manifolds-and-particle-physics" target="_blank" rel="noopener">옥스퍼드대 · 내부 공간의 기하</a></div></div></details>
 </main><footer><div>좌표값은 두 이론의 차이를 설명하기 위해 정한 예시입니다. 모든 조작은 기기 안에서 실행됩니다.</div></footer>
 <script>
 'use strict';
@@ -208,7 +220,6 @@ noscript{display:block;background:#fff1c9;padding:14px}
   // The center is offset so every selectable position is outside the horizon.
   const outerRadius = 8;
   let gravityRadius = 1.5;
-  let showCoordinates = false;
   let drawnRadius = null;
   function radialPosition(point) {
     const x = point[1] + 4;
@@ -266,7 +277,7 @@ noscript{display:block;background:#fff1c9;padding:14px}
   }
   function updateGravityPanel() {
     const a = radialPosition(A), b = radialPosition(B), rs = gravityRadius;
-    const plot = el('spacePlot'), toggle = el('geomToggle');
+    const plot = el('gravityPlot');
     el('massValue').textContent = 'rₛ = '+rs.toFixed(1)+' m';
     el('massRange').setAttribute('aria-valuetext','슈바르츠실트 반지름 '+rs.toFixed(1)+' 미터');
     for (const [id, point] of [['A',a],['B',b]]) {
@@ -275,28 +286,25 @@ noscript{display:block;background:#fff1c9;padding:14px}
       el('clock'+id).textContent = rate.toFixed(3)+' s';
       el('bar'+id).style.width = (100*rate)+'%';
     }
-    toggle.setAttribute('aria-pressed',String(showCoordinates));
-    toggle.textContent = showCoordinates ? '곡률 단면 보기' : '좌표 격자 보기';
-    toggle.setAttribute('aria-label',toggle.textContent);
-    if (showCoordinates) {
-      drawnRadius = null;
-      el('spaceTitle').textContent = '위치 좌표 · x, y, z';
-      el('spaceCaption').textContent = '좌표 격자의 간격은 1 m입니다.';
-      drawCoordinateGrid();
-      return;
-    }
-    el('spaceTitle').textContent = rs===0 ? '평탄한 단면 · 질량 0' : '공간 곡률 · 슈바르츠실트 단면';
-    el('spaceCaption').textContent = rs===0 ? '중심 질량이 0이면 단면이 평평해집니다.' : '같은 시각의 공간 단면 · 높이는 휘어짐을 표시합니다.';
+    el('gravitySurfaceTitle').textContent = rs===0 ? '평탄한 단면 · 질량 0' : '공간 곡률 · 슈바르츠실트 단면';
+    el('gravityCaption').textContent = rs===0 ? '중심 질량이 0이면 단면이 평평해집니다.' : '같은 시각의 공간 단면 · 높이는 휘어짐을 표시합니다.';
     if (drawnRadius!==rs) {
       plot.innerHTML = gravityMesh(rs)+'<g id="gravityMarkers"></g>';
       drawnRadius = rs;
     }
     el('gravityMarkers').innerHTML = marked(surfacePoint(a.r,a.phi,rs),surfacePoint(b.r,b.phi,rs),sameSpatialPosition());
-    plot.setAttribute('aria-label',el('spaceTitle').textContent+', 슈바르츠실트 반지름 '+rs+' m, A의 반지름 '+a.r.toFixed(2)+' m, B의 반지름 '+b.r.toFixed(2)+' m.');
+    plot.setAttribute('aria-label',el('gravitySurfaceTitle').textContent+', 슈바르츠실트 반지름 '+rs+' m, A의 반지름 '+a.r.toFixed(2)+' m, B의 반지름 '+b.r.toFixed(2)+' m.');
   }
 
-  function drawSpace(){
-    updateGravityPanel();
+  function drawCoordinatePanel(){
+    drawCoordinateGrid();
+    el('eventRows').innerHTML = [A,B].map((point,row)=>{
+      const cells = point.slice(0,4).map((value,i)=>{
+        const changed = row === 1 && !sameAt(i,A[i],value);
+        return '<td'+(changed?' class="changed-value"':'')+'>'+value+'</td>';
+      }).join('');
+      return '<tr><th scope="row">'+(row===0?'A':'B')+'</th>'+cells+'</tr>';
+    }).join('');
     const tx=v=>50+(v+3)*51;
     let t=line([35,17],[371,17],'#829992',1.4);
     for(let k=-3;k<=3;k++){const x=tx(k);t+=line([x,13],[x,21],'#829992')+label(x,39,String(k),'#4a605f',11);}
@@ -397,7 +405,8 @@ noscript{display:block;background:#fff1c9;padding:14px}
     const tag=el(id);tag.textContent=changed?'서로 다른 점':'같은 점';tag.classList.toggle('diff',changed);
   }
   function render(){
-    drawSpace();
+    drawCoordinatePanel();
+    updateGravityPanel();
     const changed=[];
     names.forEach((name,i)=>{
       const btn=buttons[i],different=!sameAt(i,A[i],B[i]);
@@ -443,10 +452,6 @@ noscript{display:block;background:#fff1c9;padding:14px}
   document.querySelector('a[href="#notes"]').addEventListener('click',()=>{el('notes').open=true;});
   el('massRange').addEventListener('input', event=>{
     gravityRadius=Number(event.target.value);
-    updateGravityPanel();
-  });
-  el('geomToggle').addEventListener('click', ()=>{
-    showCoordinates=!showCoordinates;
     updateGravityPanel();
   });
   applyPreset('inner');
