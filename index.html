@@ -87,6 +87,16 @@ noscript{display:block;background:#fff1c9;padding:14px}
 @media(min-width:1500px){.rel .viewport{height:275px}}
 @media(min-width:691px) and (max-width:920px){.rel .viewport{height:206px}}
 @media(max-width:690px){.rel .viewport{height:216px}.rel .viewport .cap{margin-left:9px}.rel .viewport .caption{padding:3px 9px 7px}.rel .viewport .geom-toggle{margin-right:6px}}
+.str .viewport .caption{left:12px;right:12px;text-align:center;font-size:.84rem;line-height:1.35}
+.str .viewport .cap{max-width:none}.str .drawing text{paint-order:stroke;stroke:#202839;stroke-width:2px;stroke-linejoin:round}
+.str .result{border-top:1px solid var(--line);background:#f8faf8}
+.str .result .verdict{border:0;background:transparent}
+.coord-differences{display:flex;flex-wrap:wrap;gap:6px;padding:0 17px 10px;list-style:none;margin:0}
+.coord-differences:empty{display:none}
+.coord-differences li{border-radius:5px;border:1px solid #ded4c4;background:#fffaf2;padding:3px 7px;color:#61411d;font-size:.86rem}
+.coord-differences b{padding-right:4px}
+@media(max-width:690px){.str .drawing{height:196px;max-height:none}.str .viewport .caption{font-size:.78rem}.coord-differences{padding:0 13px 9px}}
+@media(max-width:400px){.coord-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -103,9 +113,10 @@ noscript{display:block;background:#fff1c9;padding:14px}
 <div class="panel-bottom"><div class="small-row"><strong>좌표시간 t</strong><span id="timeRead"></span></div><svg id="timePlot" class="ruler" role="img" viewBox="0 0 410 48" aria-label="두 사건의 시간 좌표"></svg></div>
 <div class="verdict"><span>4개 좌표 비교</span><strong id="fourStatus"></strong></div></article>
 <article class="panel str"><header class="panel-head"><div><h2>초끈이론</h2><p>같은 4차원 시공간 + 내부 공간 6차원</p></div><div class="dim" aria-label="10차원">10D</div></header>
-<figure class="viewport"><div class="cap"><i></i><span id="torusCap">내부 공간 · u₁, u₂</span></div><svg id="torusPlot" class="drawing" role="img" viewBox="0 0 480 228" aria-label="내부 좌표 두 개의 토러스 투시도"></svg><figcaption class="caption">T⁶ 모형의 두 좌표 · 축척 확대</figcaption></figure>
+<figure class="viewport"><div class="cap"><i></i><span id="torusCap">내부 공간 · u₁, u₂</span></div><svg id="torusPlot" class="drawing" role="img" viewBox="0 0 480 228" aria-label="내부 좌표 두 개의 토러스 투시도"></svg><figcaption class="caption" id="pairReadout"></figcaption></figure>
 <div class="panel-bottom"><div class="small-row"><strong>표시할 내부 좌표 쌍</strong></div><div class="pairbar" role="group" aria-label="토러스에 표시할 두 좌표"><button class="pair-btn" data-pair="0" type="button" aria-pressed="true">u₁ · u₂</button><button class="pair-btn" data-pair="1" type="button" aria-pressed="false">u₃ · u₄</button><button class="pair-btn" data-pair="2" type="button" aria-pressed="false">u₅ · u₆</button></div></div>
-<div class="verdict"><span>10개 좌표 비교</span><strong id="tenStatus"></strong></div></article>
+<div class="result"><div class="verdict"><span>10차원 전체 판정</span><strong id="tenStatus"></strong></div>
+<ul class="coord-differences" id="differentAxes" aria-label="값이 다른 좌표와 A, B의 값"></ul></div></article>
 <section class="grav-control" aria-label="중력과 시계 실험">
 <div><div class="mass-head"><h2><label for="massRange">중심 질량 조절</label></h2><output id="massValue" class="mass-value" for="massRange"></output></div><p>질량을 키우면 슈바르츠실트 반지름 rₛ도 커집니다.</p>
 <input id="massRange" class="mass-range" type="range" min="0" max="1.8" step="0.1" value="1.5" aria-describedby="massEnds"><div id="massEnds" class="mass-ends"><span>0 m · 평탄한 공간</span><span>rₛ = 1.8 m</span></div></div>
@@ -117,7 +128,7 @@ noscript{display:block;background:#fff1c9;padding:14px}
 <div class="coord-grid" id="coordGrid" role="group" aria-label="열 개의 좌표 중 하나 선택"></div>
 <div class="edit-row"><div class="edit-label"><label id="rangeLabel" for="coordRange"></label><span id="rangeBounds"></span></div><div class="range-set"><button id="decrease" class="step" aria-label="한 단계 감소" type="button">−</button><input id="coordRange" type="range" min="0" max="360" step="15" value="120"><button id="increase" class="step" aria-label="한 단계 증가" type="button">+</button></div><output id="liveValue" for="coordRange" class="live-value"></output></div>
 <p id="feedback" class="feedback" aria-live="polite" aria-atomic="true"></p></section>
-<details id="notes" class="notes"><summary>모형 해설 · 공간의 휘어짐, 시계, 추가 6차원</summary><div class="note-body"><section><h3>세 시점에서 기록한 항적</h3><p>함정의 위치를 1분 간격으로 세 번 기록하면 위치값은 9개입니다. 각 시점의 위치를 같은 세 공간축 x, y, z에서 읽습니다. 기준 시각까지 포함해 기록값이 10개여도, 한 사건은 여전히 좌표 4개로 지정합니다.</p></section><section><h3>같은 시각과 위치에 대응하는 내부 공간</h3><p>‘내부 공간 차이’를 선택하면 두 점의 t, x, y, z가 일치합니다. 내부 각도 u₁만 다르므로, 4차원에 투영하면 겹치고 10차원 모형에서는 구별됩니다.</p></section><section><h3>공간의 휘어짐을 읽는 법</h3><p>회전하지 않는 구대칭 블랙홀의 바깥 진공에 슈바르츠실트 해를 적용했습니다. 한 시각에 질량 중심과 A·B의 공간 위치를 지나는 단면을 그립니다. 표면의 높이 h = 2√[rₛ(r − rₛ)]는 그 단면의 거리 관계를 나타내는 보조 좌표입니다. 안쪽 테두리는 그릴 수 있는 바깥 단면의 경계 r = rₛ입니다. 시간은 별도의 좌표시간 t와 정지 시계의 고유시간으로 표시합니다.</p></section><section><h3>반지름과 시계 읽기</h3><p>rₛ = 2GM/c²이고, 반지름 r에서 정지한 시계는 먼 곳의 1초 동안 √(1 − rₛ/r)초를 기록합니다. r은 둘레가 2πr인 원의 반지름입니다. 이 예시의 질량 중심은 좌표 격자의 (−4, 0, 1) m이며 모든 조절점은 rₛ 바깥에 있습니다. 좌표 격자의 x, y, z는 위치를 지정하는 표지입니다. 단면 그림에는 두 위치의 반지름과 중심에서 본 두 방향의 끼인각을 보존했습니다.</p></section><section><h3>토러스 그림 읽기</h3><p>여섯 개의 원형 좌표를 곱한 내부 공간 T⁶을 예시로 택했습니다. 토러스 한 개에는 두 각도만 표시하며, 0°와 360°는 같은 위치입니다. 내부 공간의 실제 존재와 모양은 실험으로 확인되지 않았습니다.</p></section><div class="citations"><strong>참고 자료</strong><a href="https://www.mpe.mpg.de/~ste/lecture/notes-2024-11-25.pdf" target="_blank" rel="noopener">막스플랑크 연구소 · 공간 단면, 식 202</a><a href="https://download.itp3.uni-stuttgart.de/scripts/RT_PUB.pdf" target="_blank" rel="noopener">슈투트가르트대 · 정지 시계, 식 13.27</a><a href="https://www.einstein-online.info/en/spacetime/" target="_blank" rel="noopener">막스플랑크 연구소 · 시공간</a><a href="https://indico.cern.ch/event/1254879/contributions/5331059/attachments/2674242/4671273/CERN-SummerSchool-2023.pdf" target="_blank" rel="noopener">CERN · 끈이론의 콤팩트화, 30쪽</a><a href="https://www.maths.ox.ac.uk/groups/mathematical-physics/research-areas/calabi-yau-manifolds-and-particle-physics" target="_blank" rel="noopener">옥스퍼드대 · 내부 공간의 기하</a></div></div></details>
+<details id="notes" class="notes"><summary>모형 해설 · 공간의 휘어짐, 시계, 추가 6차원</summary><div class="note-body"><section><h3>세 시점에서 기록한 항적</h3><p>함정의 위치를 1분 간격으로 세 번 기록하면 위치값은 9개입니다. 각 시점의 위치를 같은 세 공간축 x, y, z에서 읽습니다. 기준 시각까지 포함해 기록값이 10개여도, 한 사건은 여전히 좌표 4개로 지정합니다.</p></section><section><h3>같은 시각과 위치에 대응하는 내부 공간</h3><p>‘내부 공간 차이’를 선택하면 두 점의 t, x, y, z가 일치합니다. 내부 각도 u₁만 다르므로, 4차원에 투영하면 겹치고 10차원 모형에서는 구별됩니다.</p></section><section><h3>공간의 휘어짐을 읽는 법</h3><p>회전하지 않는 구대칭 블랙홀의 바깥 진공에 슈바르츠실트 해를 적용했습니다. 한 시각에 질량 중심과 A·B의 공간 위치를 지나는 단면을 그립니다. 표면의 높이 h = 2√[rₛ(r − rₛ)]는 그 단면의 거리 관계를 나타내는 보조 좌표입니다. 안쪽 테두리는 그릴 수 있는 바깥 단면의 경계 r = rₛ입니다. 시간은 별도의 좌표시간 t와 정지 시계의 고유시간으로 표시합니다.</p></section><section><h3>반지름과 시계 읽기</h3><p>rₛ = 2GM/c²이고, 반지름 r에서 정지한 시계는 먼 곳의 1초 동안 √(1 − rₛ/r)초를 기록합니다. r은 둘레가 2πr인 원의 반지름입니다. 이 예시의 질량 중심은 좌표 격자의 (−4, 0, 1) m이며 모든 조절점은 rₛ 바깥에 있습니다. 좌표 격자의 x, y, z는 위치를 지정하는 표지입니다. 단면 그림에는 두 위치의 반지름과 중심에서 본 두 방향의 끼인각을 보존했습니다.</p></section><section><h3>토러스 그림 읽기</h3><p>여섯 개의 원형 좌표를 곱한 내부 공간 T⁶을 예시로 택했습니다. 토러스에는 선택한 두 각도만 나타나며, 0°와 360°는 같은 각도입니다. 두 각도가 일치해도 다른 좌표가 다르면 A와 B의 토러스를 나란히 표시합니다. 이때 두 그림 사이의 간격은 실제 거리를 뜻하지 않습니다. ‘10차원 전체 판정’에서 서로 다른 좌표와 그 값을 확인할 수 있습니다. 내부 공간의 실제 존재와 모양은 실험으로 확인되지 않았습니다.</p></section><div class="citations"><strong>참고 자료</strong><a href="https://www.mpe.mpg.de/~ste/lecture/notes-2024-11-25.pdf" target="_blank" rel="noopener">막스플랑크 연구소 · 공간 단면, 식 202</a><a href="https://download.itp3.uni-stuttgart.de/scripts/RT_PUB.pdf" target="_blank" rel="noopener">슈투트가르트대 · 정지 시계, 식 13.27</a><a href="https://www.einstein-online.info/en/spacetime/" target="_blank" rel="noopener">막스플랑크 연구소 · 시공간</a><a href="https://indico.cern.ch/event/1254879/contributions/5331059/attachments/2674242/4671273/CERN-SummerSchool-2023.pdf" target="_blank" rel="noopener">CERN · 끈이론의 콤팩트화, 30쪽</a><a href="https://www.maths.ox.ac.uk/groups/mathematical-physics/research-areas/calabi-yau-manifolds-and-particle-physics" target="_blank" rel="noopener">옥스퍼드대 · 내부 공간의 기하</a></div></div></details>
 </main><footer><div>좌표값은 두 이론의 차이를 설명하기 위해 정한 예시입니다. 모든 조작은 기기 안에서 실행됩니다.</div></footer>
 <script>
 'use strict';
@@ -154,16 +165,20 @@ noscript{display:block;background:#fff1c9;padding:14px}
     const [x,y]=p;
     return '<path d="'+path([[x,y-r],[x+r,y],[x,y+r],[x-r,y]],true)+'" fill="'+color+'" stroke="'+(dark?'#273137':'white')+'" stroke-width=".65"/>';
   }
-  function marked(a,b,offset=14){
-    let graphics=shape(a,'A')+shape(b,'B');
-    const near=Math.hypot(a[0]-b[0],a[1]-b[1])<22;
-    if(near)graphics+=label(Math.max(a[0],b[0])+offset,Math.min(a[1],b[1])-7,'A / B','#f0f8ef',13,'start');
-    else {
-      const left=a[0]<b[0];
-      graphics+=label(a[0]+(left?-offset:offset),a[1]-5,'A','#a7fff1',13,left?'end':'start');
-      graphics+=label(b[0]+(left?offset:-offset),b[1]-5,'B','#ffdd98',13,left?'start':'end');
+  function marked(a,b,samePosition) {
+    let graphics = shape(a,'A') + shape(b,'B');
+    if (samePosition) {
+      return graphics + label(a[0]+14,a[1]-7,'A / B','#f0f8ef',13,'start');
     }
+    // Move only the labels when actual points project to nearby pixels.
+    const aLeft = a[0] <= b[0];
+    const offset = 14;
+    graphics += label(a[0]+(aLeft?-offset:offset),a[1]-5,'A','#a7fff1',14,aLeft?'end':'start');
+    graphics += label(b[0]+(aLeft?offset:-offset),b[1]-5,'B','#ffdd98',14,aLeft?'start':'end');
     return graphics;
+  }
+  function sameSpatialPosition(){
+    return [1,2,3].every(i=>sameAt(i,A[i],B[i]));
   }
   function sp(x,y,z){return [237+x*48-y*35,128+x*11+y*14-z*25];}
   function spaceBackground(){
@@ -187,7 +202,7 @@ noscript{display:block;background:#fff1c9;padding:14px}
     for(const [k,p] of [A,B].entries()){
       s+=line(sp(p[1],p[2],0),sp(p[1],p[2],p[3]),k?'#efc274':'#7de1cf',1.2,'stroke-dasharray="3 3"');
     }
-    el('spacePlot').innerHTML=s+marked(sp(...A.slice(1,4)),sp(...B.slice(1,4)));
+    el('spacePlot').innerHTML=s+marked(sp(...A.slice(1,4)),sp(...B.slice(1,4)),sameSpatialPosition());
     el('spacePlot').setAttribute('aria-label','공간 위치 A ('+A.slice(1,4).join(', ')+'), B ('+B.slice(1,4).join(', ')+') 미터');
   }
   // The center is offset so every selectable position is outside the horizon.
@@ -276,7 +291,7 @@ noscript{display:block;background:#fff1c9;padding:14px}
       plot.innerHTML = gravityMesh(rs)+'<g id="gravityMarkers"></g>';
       drawnRadius = rs;
     }
-    el('gravityMarkers').innerHTML = marked(surfacePoint(a.r,a.phi,rs),surfacePoint(b.r,b.phi,rs));
+    el('gravityMarkers').innerHTML = marked(surfacePoint(a.r,a.phi,rs),surfacePoint(b.r,b.phi,rs),sameSpatialPosition());
     plot.setAttribute('aria-label',el('spaceTitle').textContent+', 슈바르츠실트 반지름 '+rs+' m, A의 반지름 '+a.r.toFixed(2)+' m, B의 반지름 '+b.r.toFixed(2)+' m.');
   }
 
@@ -323,13 +338,36 @@ noscript{display:block;background:#fff1c9;padding:14px}
     for(let v=0;v<360;v+=30)wire(0,v,true);
     return s;
   }
-  // Only the two point markers change during interaction; the wireframe is static.
-  el('torusPlot').innerHTML='<g aria-hidden="true">'+torusBackground()+'</g><g id="torusMarkers"></g>';
-  function drawTorus(){
+  // Reuse one fixed surface in the combined view and both point-specific views.
+  el('torusPlot').innerHTML='<defs><g id="torusMesh">'+torusBackground()+'</g></defs><g id="torusViews"></g>';
+  const torusMesh='<use href="#torusMesh"/>';
+  function pointView(position, id, center) {
+    const color=id==='A'?'#a7fff1':'#ffdd98';
+    return '<g transform="translate('+center+' 122) scale(.66) translate(-240 -119)">'+
+      torusMesh+shape(position,id)+'</g>'+label(center,53,id,color,19);
+  }
+  function drawTorus(changed){
     const i=4+2*pair;
-    el('torusMarkers').innerHTML=marked(torus(A[i],A[i+1]),torus(B[i],B[i+1]));
-    el('torusCap').textContent='내부 공간 · '+names[i]+', '+names[i+1];
-    el('torusPlot').setAttribute('aria-label',names[i]+', '+names[i+1]+' 투시도. A '+A[i]+'도, '+A[i+1]+'도. B '+B[i]+'도, '+B[i+1]+'도');
+    const differsInPair=changed.includes(i)||changed.includes(i+1);
+    const split=changed.length>0&&!differsInPair;
+    const a=torus(angle(A[i]),angle(A[i+1]));
+    const b=torus(angle(B[i]),angle(B[i+1]));
+    const axes=names[i]+' · '+names[i+1];
+    const pairText=axes+(differsInPair?' 값이 다릅니다.':' 값이 일치합니다.');
+    const angles=p=>'('+p[i]+'°, '+p[i+1]+'°)';
+    let picture;
+    if(split){
+      picture=line([240,43],[240,183],'#656784',1,'stroke-dasharray="3 5"')+
+        pointView(a,'A',116)+pointView(b,'B',364);
+    } else {
+      picture=torusMesh+marked(a,b,!differsInPair);
+    }
+    el('torusViews').innerHTML=picture;
+    el('torusCap').textContent='내부 좌표 · '+axes;
+    el('pairReadout').textContent=split?'두 각도 일치 · 다른 좌표가 달라 A와 B를 나누어 표시':
+      differsInPair?'선택한 두 각도에서 A와 B가 구별됩니다.':'10개 좌표가 모두 일치합니다.';
+    const verdict=changed.length?'10차원에서 서로 다른 점. 차이 좌표 '+changed.map(k=>names[k]).join(', ')+'.':'10차원에서 같은 점.';
+    el('torusPlot').setAttribute('aria-label',verdict+' '+pairText+' A '+angles(A)+', B '+angles(B)+'.');
     document.querySelectorAll('.pair-btn').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.pair)===pair)));
   }
   function mini(i){
@@ -359,7 +397,7 @@ noscript{display:block;background:#fff1c9;padding:14px}
     const tag=el(id);tag.textContent=changed?'서로 다른 점':'같은 점';tag.classList.toggle('diff',changed);
   }
   function render(){
-    drawSpace();drawTorus();
+    drawSpace();
     const changed=[];
     names.forEach((name,i)=>{
       const btn=buttons[i],different=!sameAt(i,A[i],B[i]);
@@ -370,7 +408,10 @@ noscript{display:block;background:#fff1c9;padding:14px}
       btn.querySelector('.vals').textContent=A[i]+' / '+B[i];
     });
     const outer=changed.filter(i=>i<4),inner=changed.filter(i=>i>=4);
+    drawTorus(changed);
     status('fourStatus',outer.length>0);status('tenStatus',changed.length>0);
+    el('differentAxes').innerHTML=changed.map(i=>
+      '<li><b>'+names[i]+'</b> A '+A[i]+unit(i)+' · B '+B[i]+unit(i)+'</li>').join('');
     document.querySelectorAll('.preset').forEach(btn=>btn.setAttribute('aria-pressed',String(currentMode(btn.dataset.mode))));
     const [lo,hi,step]=bounds(selected),u=unit(selected),r=el('coordRange');
     r.min=lo;r.max=hi;r.step=step;r.value=B[selected];r.setAttribute('aria-valuetext',B[selected]+u);
@@ -393,7 +434,7 @@ noscript{display:block;background:#fff1c9;padding:14px}
   document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>applyPreset(b.dataset.mode)));
   document.querySelectorAll('.pair-btn').forEach(b=>b.addEventListener('click',()=>{
     pair=Number(b.dataset.pair);
-    if(selected<4||Math.floor((selected-4)/2)!==pair)selected=4+pair*2;render();
+    if(selected>=4&&Math.floor((selected-4)/2)!==pair)selected=4+pair*2;render();
   }));
   el('coordRange').addEventListener('input',e=>{B[selected]=Number(e.target.value);render();});
   function nudge(sign){const [lo,hi,step]=bounds(selected);B[selected]=Math.max(lo,Math.min(hi,B[selected]+sign*step));render();}
