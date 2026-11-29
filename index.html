@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>시공간 비교 실험실 · 상대성이론과 초끈이론</title>
+<style>
+:root{--paper:#f2f5f3;--card:#ffffff;--ink:#162e33;--muted:#4e6666;--line:#ccd8d3;--teal:#006e64;--purple:#60439b;--gold:#ffd581;--cyan:#85e9e1;--night:#112b34;--serif:"Noto Serif CJK KR","Nanum Myeongjo","Batang",serif;--base:"Inter","Noto Sans CJK KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;--mono:"IBM Plex Mono","DejaVu Sans Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--base);word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,figure{margin:0}a{color:var(--teal);text-underline-offset:3px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c96d13;outline-offset:3px}button{touch-action:manipulation}button:disabled{cursor:default}
+.bar{background:#112a31;color:#ecf4ef;border-bottom:1px solid #30454a}
+.bar-in,main,footer>div{width:min(1260px,calc(100% - 64px));margin:auto}
+.bar-in{min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:.95rem;font-weight:740;letter-spacing:-.045em}
+.brand svg{width:32px;height:31px}
+nav{display:flex;gap:23px;flex-wrap:wrap}nav a{font-size:.84rem;color:#d8e2df;text-decoration:none}nav a:hover{text-decoration:underline}
+main{padding-bottom:36px}.hero{padding:28px 0 18px}.hero h1{font-family:var(--serif);font-size:clamp(2rem,3.6vw,3.5rem);font-weight:750;line-height:1.23;letter-spacing:-.075em;margin-bottom:8px}
+.hero p{font-size:1rem;color:var(--muted)}.toolbar{padding:10px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.preset-group,.legend,.pairbar,.coord-group{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.preset-group{border:1px solid var(--line);background:#e6ece8;border-radius:9px;padding:4px;gap:3px}
+button.preset,.pair-btn{line-height:1.2;border:0;border-radius:6px;background:transparent;color:#3c5556;font-weight:650;font-size:.9rem;padding:9px 14px;min-height:39px}
+button.preset[aria-pressed=true],.pair-btn[aria-pressed=true]{background:#fff;color:#142e33;box-shadow:0 1px 3px #1e39352d}
+.legend{gap:16px;font-size:.87rem;color:#3a5152}.legend span{display:inline-flex;align-items:center;gap:7px}
+.a-shape{width:13px;height:13px;border:2px solid #00766e;border-radius:100%;display:inline-block}.b-shape{width:9px;height:9px;background:#92570a;display:inline-block;transform:rotate(45deg)}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel,.editor,.notes{border:1px solid var(--line);border-radius:13px;background:var(--card);overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 20px 12px}
+.panel-head h2{font-size:1.32rem;letter-spacing:-.05em;line-height:1.4}.panel-head p{font-size:.88rem;color:var(--muted)}
+.dim{font:600 2.12rem/1 var(--mono);color:var(--teal);letter-spacing:-.12em;padding-right:4px}.str .dim{color:var(--purple)}
+.viewport{position:relative;background:radial-gradient(ellipse at 48% 68%,#1b414a,#10262f 75%);color:#c6dfdf;isolation:isolate}
+.str .viewport{background:radial-gradient(ellipse at 46% 64%,#30324c,#1b2233 75%)}
+.viewport .cap{position:absolute;top:12px;left:16px;z-index:1;display:flex;align-items:center;gap:7px;font-size:.78rem;letter-spacing:.015em;color:#dae7e9}
+.cap i{width:13px;height:2px;background:#8bccc4}.str .cap i{background:#c6acec}
+.drawing{display:block;width:100%;height:240px}
+.drawing text,.ruler text,.mini text{font-family:var(--mono)}
+.viewport .caption{position:absolute;bottom:8px;right:12px;color:#cae0df;font-size:.75rem}
+.panel-bottom{min-height:94px;padding:10px 20px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.small-row,.part-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.small-row span,.small-row label{font-size:.83rem;color:var(--muted)}.small-row strong{font-size:.88rem}
+.ruler{height:48px;width:100%;display:block}.pairbar{gap:4px;margin-top:5px}
+.pair-btn{border:1px solid var(--line);border-radius:20px;min-height:34px;font-family:var(--mono);padding:5px 14px}
+.pair-btn[aria-pressed=true]{background:#eee8f7;color:#59348c;border-color:#b19acc;box-shadow:none}
+.verdict{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 17px;background:#f8faf8;font-size:.85rem}
+.verdict strong{font-size:.9rem}.verdict strong::before{content:"=";margin-right:6px;font-size:1rem}
+.verdict strong.diff::before{content:"≠"}.verdict strong.diff{color:#744319}
+.editor{margin-top:18px;padding:19px 20px 17px}.part-head h2,.notes h2{font-size:1.16rem;letter-spacing:-.045em}
+.part-head p,.section-note{font-size:.88rem;color:var(--muted)}
+.coord-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:13px}
+.coord{display:flex;min-width:0;align-items:center;flex-direction:column;border:1px solid #d2dcd7;border-radius:7px;background:#fafcfb;color:var(--ink);padding:8px 1px 7px}
+.coord[aria-pressed=true]{background:#eff6f2;border:2px solid var(--teal);padding:7px 0 6px}.coord:hover,.step:hover{background:#e8f0eb}
+.coord .sym{font:600 .96rem var(--mono)}.mini{display:block;width:52px;max-width:94%;height:31px;margin:3px auto}
+.vals{font:500 .8rem/1.25 var(--mono);white-space:nowrap;color:#384f4e}.coord.changed .vals{color:#80450a;font-weight:700}
+.edit-row{margin-top:15px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(145px,1fr) minmax(190px,2.7fr) auto;align-items:center;gap:18px}
+.edit-label label{display:block;font-weight:750;font-size:.93rem}.edit-label span{font-size:.78rem;color:var(--muted)}
+.range-set{display:flex;align-items:center;gap:12px;min-width:0}.range-set input{width:100%;min-width:30px;accent-color:var(--teal);cursor:pointer;height:39px;margin:0}
+.step{background:#f7faf8;border:1px solid var(--line);color:var(--ink);font-size:1.3rem;border-radius:6px;width:38px;height:38px;line-height:1;flex:none}
+.live-value{font:650 1.35rem var(--mono);color:var(--teal);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;min-width:64px}
+.feedback{margin-top:12px;border-left:3px solid var(--teal);padding:3px 0 3px 10px;color:#365150;font-size:.91rem;line-height:1.55}
+.notes{margin-top:18px;padding:0 20px}.notes summary{cursor:pointer;font-weight:700;font-size:1.04rem;list-style:none;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}.notes summary::-webkit-details-marker{display:none}.notes summary::after{content:"+";font:1.3rem var(--mono);color:var(--teal)}.notes[open] summary::after{content:"−"}
+.note-body{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:1fr 1fr;gap:17px 24px;font-size:.91rem;color:#3e5656}.note-body h3{font-size:.96rem;color:var(--ink);margin-bottom:5px}.citations{grid-column:1/-1;display:flex;gap:8px 19px;flex-wrap:wrap;font-size:.84rem}.citations a:after{content:" ↗"}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}footer>div{padding:14px 0 22px}
+noscript{display:block;background:#fff1c9;padding:14px}
+@media(min-width:1500px){.drawing{height:275px}}
+@media(max-width:920px){.bar-in,main,footer>div{width:calc(100% - 36px)}.coord-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.coord{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;padding:6px}.coord[aria-pressed=true]{padding:5px}.coord .mini{grid-column:2;grid-row:1/3;width:46px}.vals{font-size:.73rem}.drawing{height:206px}.panel-head,.panel-bottom{padding-left:13px;padding-right:13px}.legend{gap:9px}}
+@media(max-width:690px){.bar-in,main,footer>div{width:calc(100% - 26px)}.bar-in{min-height:48px}nav{gap:12px}nav a{font-size:.76rem}.hero{padding:20px 0 10px}.hero h1{font-size:clamp(1.65rem,6vw,2.3rem)}.hero p{font-size:.92rem}.panels{grid-template-columns:minmax(0,1fr);gap:12px}.drawing{height:auto;aspect-ratio:500/195;min-height:157px;max-height:235px}.toolbar{gap:9px;padding-bottom:11px}button.preset{font-size:.81rem;padding:8px 10px;min-height:38px}.panel-head{padding:10px 14px}.panel-head h2{font-size:1.14rem}.dim{font-size:1.75rem}.panel-bottom{min-height:72px}.verdict{padding:7px 13px}.part-head{display:block}.part-head p{margin-top:3px}.editor{padding:14px}.coord{display:flex;padding:7px 0}.coord[aria-pressed=true]{padding:6px 0}.coord .mini{width:41px;height:24px}.vals{font-size:.75rem}.edit-row{gap:5px 10px;grid-template-columns:1fr auto}.range-set{grid-row:2;grid-column:1/-1}.live-value{grid-row:1;grid-column:2}.step{width:44px;height:44px}.notes{padding:0 14px}.note-body{grid-template-columns:1fr}.legend{font-size:.8rem}.cap{max-width:80%}.panel-bottom .pair-btn{min-height:38px}.viewport .cap,.viewport .caption{font-size:.7rem}.notes summary{font-size:.94rem}}
+@media(max-width:380px){nav a:first-child{display:none}.hero h1{font-size:1.58rem}.coord-grid{gap:4px}.preset-group{width:100%;justify-content:space-between}button.preset{padding:7px 6px}.panel-head p,.section-note{font-size:.78rem}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><g transform="translate(16 16) rotate(-32)" fill="none" stroke="#9bded4" stroke-width="1.3"><ellipse rx="14" ry="8"/><ellipse rx="7" ry="13"/><path d="M-13 1Q0-4 13 1"/></g></svg>시공간 비교 실험실</div><nav aria-label="탐색"><a href="#comparison">모형 비교</a><a href="#editor">좌표 조절</a><a href="#notes">모형 해설</a></nav></div></header>
+<main>
+<section class="hero"><h1>상대성이론과 초끈이론의 시공간</h1><p>사건 A를 고정하고 B의 좌표를 바꾸면서, 두 모형이 언제 두 사건을 구별하는지 살펴보세요.</p></section>
+<noscript>좌표를 조작하려면 자바스크립트를 지원하는 브라우저에서 열어 주세요.</noscript>
+<div class="toolbar" id="comparison"><div class="preset-group" role="group" aria-label="비교 예시">
+<button type="button" class="preset" data-mode="inner" aria-pressed="true">내부 공간 차이</button><button type="button" class="preset" data-mode="time" aria-pressed="false">시각 차이</button><button type="button" class="preset" data-mode="space" aria-pressed="false">공간 위치 차이</button><button type="button" class="preset" data-mode="same" aria-pressed="false">모두 일치</button>
+</div><div class="legend"><span><i class="a-shape"></i>기준점 A</span><span><i class="b-shape"></i>조절점 B</span></div></div>
+<section class="panels" aria-label="두 시공간 모형">
+<article class="panel rel"><header class="panel-head"><div><h2>상대성이론</h2><p>시간 1차원 + 공간 3차원</p></div><div class="dim" aria-label="4차원">4D</div></header>
+<figure class="viewport"><div class="cap"><i></i>공간 위치 · x, y, z</div><svg id="spacePlot" class="drawing" role="img" viewBox="0 0 480 228" aria-label="두 사건의 3차원 공간 위치"></svg><figcaption class="caption">격자 한 칸 = 1 m</figcaption></figure>
+<div class="panel-bottom"><div class="small-row"><strong>시간축</strong><span id="timeRead"></span></div><svg id="timePlot" class="ruler" role="img" viewBox="0 0 410 48" aria-label="두 사건의 시간 좌표"></svg></div>
+<div class="verdict"><span>4개 좌표 비교</span><strong id="fourStatus"></strong></div></article>
+<article class="panel str"><header class="panel-head"><div><h2>초끈이론</h2><p>같은 4차원 시공간 + 내부 공간 6차원</p></div><div class="dim" aria-label="10차원">10D</div></header>
+<figure class="viewport"><div class="cap"><i></i><span id="torusCap">내부 공간 · u₁, u₂</span></div><svg id="torusPlot" class="drawing" role="img" viewBox="0 0 480 228" aria-label="내부 좌표 두 개의 토러스 투시도"></svg><figcaption class="caption">T⁶ 모형의 두 좌표 · 축척 확대</figcaption></figure>
+<div class="panel-bottom"><div class="small-row"><strong>표시할 내부 좌표 쌍</strong></div><div class="pairbar" role="group" aria-label="토러스에 표시할 두 좌표"><button class="pair-btn" data-pair="0" type="button" aria-pressed="true">u₁ · u₂</button><button class="pair-btn" data-pair="1" type="button" aria-pressed="false">u₃ · u₄</button><button class="pair-btn" data-pair="2" type="button" aria-pressed="false">u₅ · u₆</button></div></div>
+<div class="verdict"><span>10개 좌표 비교</span><strong id="tenStatus"></strong></div></article></section>
+<section class="editor" id="editor"><header class="part-head"><h2>좌표 조절</h2><p>좌표를 선택해 B의 값을 바꾸세요. 숫자는 A / B 순서입니다.</p></header>
+<div class="coord-grid" id="coordGrid" role="group" aria-label="열 개의 좌표 중 하나 선택"></div>
+<div class="edit-row"><div class="edit-label"><label id="rangeLabel" for="coordRange"></label><span id="rangeBounds"></span></div><div class="range-set"><button id="decrease" class="step" aria-label="한 단계 감소" type="button">−</button><input id="coordRange" type="range" min="0" max="360" step="15" value="120"><button id="increase" class="step" aria-label="한 단계 증가" type="button">+</button></div><output id="liveValue" for="coordRange" class="live-value"></output></div>
+<p id="feedback" class="feedback" aria-live="polite" aria-atomic="true"></p></section>
+<details id="notes" class="notes"><summary>과거·현재·미래의 세 공간과 추가 6차원은 어떻게 다를까요?</summary><div class="note-body"><section><h3>세 시점에서 기록한 항적</h3><p>함정의 위치를 1분 간격으로 세 번 기록하면 위치값은 9개입니다. 각 시점의 위치를 같은 세 공간축 x, y, z에서 읽습니다. 기준 시각까지 포함해 기록값이 10개여도, 한 사건은 여전히 좌표 4개로 지정합니다.</p></section><section><h3>같은 시각과 위치에 대응하는 내부 공간</h3><p>‘내부 공간 차이’를 선택하면 두 점의 t, x, y, z가 일치합니다. 내부 각도 u₁만 다르므로, 4차원에 투영하면 겹치고 10차원 모형에서는 구별됩니다.</p></section><section><h3>그림에 사용한 가정</h3><p>왼쪽 모형은 특수상대성이론의 평탄한 시공간에서 한 관성계를 택했습니다. 그림은 3차원 공간 투영과 시간축을 따로 보여 주며, 두 점 사이의 이동을 가정하지 않습니다.</p></section><section><h3>토러스 그림 읽기</h3><p>여섯 개의 원형 좌표를 곱한 내부 공간 T⁶을 예시로 택했습니다. 토러스 한 개에는 두 각도만 표시하며, 0°와 360°는 같은 위치입니다. 내부 공간의 실제 존재와 모양은 실험으로 확인되지 않았습니다.</p></section><div class="citations"><strong>참고 자료</strong><a href="https://www.einstein-online.info/en/spacetime/" target="_blank" rel="noopener">막스플랑크 연구소 · 시공간</a><a href="https://indico.cern.ch/event/1254879/contributions/5331059/attachments/2674242/4671273/CERN-SummerSchool-2023.pdf" target="_blank" rel="noopener">CERN · 끈이론의 콤팩트화, 30쪽</a><a href="https://www.maths.ox.ac.uk/groups/mathematical-physics/research-areas/calabi-yau-manifolds-and-particle-physics" target="_blank" rel="noopener">옥스퍼드대 · 내부 공간의 기하</a></div></div></details>
+</main><footer><div>좌표값은 두 이론의 차이를 설명하기 위해 정한 예시입니다. 모든 조작은 기기 안에서 실행됩니다.</div></footer>
+<script>
+'use strict';
+(() => {
+  const el = id => document.getElementById(id);
+  const names = ['t','x','y','z','u₁','u₂','u₃','u₄','u₅','u₆'];
+  const A = [0,0,0,1,30,60,90,120,0,270];
+  const B = A.slice();
+  const presets = {
+    inner:{index:4,value:120},time:{index:0,value:2},
+    space:{index:1,value:2},same:{index:4,value:30}
+  };
+  const rad = Math.PI/180;
+  let selected = 4, pair = 0;
+  const fmt = v => Number(v).toFixed(2);
+  const angle = v => ((v%360)+360)%360;
+  function sameAt(i,a,b){return i<4?a===b:angle(a)===angle(b);}
+  function unit(i){return i===0?' s':i<4?' m':'°';}
+  function bounds(i){return i===0?[-3,3,1]:i<4?[-2,2,1]:[0,360,15];}
+  function polar(x,y,r,a){return [x+r*Math.cos(a*rad),y-r*Math.sin(a*rad)];}
+  function path(points,close=false){
+    return points.map((p,j)=>(j?'L':'M')+fmt(p[0])+','+fmt(p[1])).join('')+(close?'Z':'');
+  }
+  function line(a,b,color,width=1,extra=''){
+    return '<path d="'+path([a,b])+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>';
+  }
+  function label(x,y,s,fill,size=11,anchor='middle'){
+    return '<text x="'+fmt(x)+'" y="'+fmt(y)+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+fill+'">'+s+'</text>';
+  }
+  function shape(p,type,dark=true,small=false){
+    const color=type==='A'?(dark?'#86f2e6':'#006c63'):(dark?'#ffcf77':'#8b4a05');
+    const r=type==='A'?(small?4.9:8.6):(small?3.5:5.9);
+    if(type==='A')return '<circle cx="'+fmt(p[0])+'" cy="'+fmt(p[1])+'" r="'+r+'" fill="'+(dark?'#19363e':'white')+'" stroke="'+color+'" stroke-width="'+(small?1.8:2.3)+'"/>';
+    const [x,y]=p;
+    return '<path d="'+path([[x,y-r],[x+r,y],[x,y+r],[x-r,y]],true)+'" fill="'+color+'" stroke="'+(dark?'#273137':'white')+'" stroke-width=".65"/>';
+  }
+  function marked(a,b,offset=14){
+    let graphics=shape(a,'A')+shape(b,'B');
+    const near=Math.hypot(a[0]-b[0],a[1]-b[1])<22;
+    if(near)graphics+=label(Math.max(a[0],b[0])+offset,Math.min(a[1],b[1])-7,'A / B','#f0f8ef',13,'start');
+    else {
+      const left=a[0]<b[0];
+      graphics+=label(a[0]+(left?-offset:offset),a[1]-5,'A','#a7fff1',13,left?'end':'start');
+      graphics+=label(b[0]+(left?offset:-offset),b[1]-5,'B','#ffdd98',13,left?'start':'end');
+    }
+    return graphics;
+  }
+  function sp(x,y,z){return [237+x*48-y*35,128+x*11+y*14-z*25];}
+  function spaceBackground(){
+    let s='<path d="'+path([sp(-2,-2,0),sp(2,-2,0),sp(2,2,0),sp(-2,2,0)],true)+'" fill="#21474b" fill-opacity=".65"/>';
+    for(let k=-2;k<=2;k++){
+      s+=line(sp(k,-2,0),sp(k,2,0),'#46706c',1)+line(sp(-2,k,0),sp(2,k,0),'#46706c',1);
+    }
+    const axes=[{a:[-2.2,0,0],b:[2.65,0,0],n:'x',off:[10,5]},{a:[0,-2.2,0],b:[0,2.70,0],n:'y',off:[-9,9]},{a:[0,0,-2.3],b:[0,0,3.2],n:'z',off:[0,-8]}];
+    for(const v of axes){
+      const p=sp(...v.a),q=sp(...v.b);
+      s+=line(p,q,'#a4c3ba',1.25);
+      const a=Math.atan2(q[1]-p[1],q[0]-p[0]);
+      s+='<path d="'+path([q,[q[0]-8*Math.cos(a-.31),q[1]-8*Math.sin(a-.31)],[q[0]-8*Math.cos(a+.31),q[1]-8*Math.sin(a+.31)]],true)+'" fill="#a4c3ba"/>';
+      s+=label(q[0]+v.off[0],q[1]+v.off[1],v.n,'#e0f2e7',14);
+    }
+    return s;
+  }
+  const worldGrid=spaceBackground();
+  function drawSpace(){
+    let s=worldGrid;
+    for(const [k,p] of [A,B].entries()){
+      s+=line(sp(p[1],p[2],0),sp(p[1],p[2],p[3]),k?'#efc274':'#7de1cf',1.2,'stroke-dasharray="3 3"');
+    }
+    el('spacePlot').innerHTML=s+marked(sp(...A.slice(1,4)),sp(...B.slice(1,4)));
+    el('spacePlot').setAttribute('aria-label','공간 위치 A ('+A.slice(1,4).join(', ')+'), B ('+B.slice(1,4).join(', ')+') 미터');
+    const tx=v=>50+(v+3)*51;
+    let t=line([35,17],[371,17],'#829992',1.4);
+    for(let k=-3;k<=3;k++){const x=tx(k);t+=line([x,13],[x,21],'#829992')+label(x,39,String(k),'#4a605f',11);}
+    t+=shape([tx(A[0]),17],'A',false)+shape([tx(B[0]),17],'B',false)+label(385,21,'s','#4a605f',12);
+    el('timePlot').innerHTML=t;
+    el('timeRead').textContent='A '+A[0]+' s  /  B '+B[0]+' s';
+    el('timePlot').setAttribute('aria-label','A '+A[0]+'초, B '+B[0]+'초');
+  }
+  function torus(u,v){
+    const a=u*rad+.20,b=v*rad,ring=111+42*Math.cos(b);
+    const x=ring*Math.cos(a),y=ring*Math.sin(a),z=42*Math.sin(b);
+    const h=.46*y-.888*z;
+    return [240+.995*x-.10*h,119+.10*x+.995*h,.888*y+.46*z];
+  }
+  function torusBackground(){
+    const faces=[];
+    for(let i=0;i<36;i++) for(let j=0;j<18;j++){
+      const u=i*10,v=j*20;
+      const p=[torus(u,v),torus(u+10,v),torus(u+10,v+20),torus(u,v+20)];
+      const depth=p.reduce((sum,q)=>sum+q[2],0)/4;
+      const lighting=.5+.5*Math.cos((v+20)*rad);
+      const near=(depth+150)/300;
+      const color=[32+lighting*24+near*9,36+lighting*19+near*12,57+lighting*33+near*19].map(Math.round);
+      faces.push({depth,d:path(p,true),fill:'rgb('+color.join(',')+')'});
+    }
+    faces.sort((a,b)=>a.depth-b.depth);
+    let s=faces.map(f=>'<path d="'+f.d+'" fill="'+f.fill+'" stroke="'+f.fill+'" stroke-width=".8"/>').join('');
+    function wire(u,v,byU){
+      const steps=byU?72:36;
+      for(let j=0;j<steps;j++){
+        const p=byU?torus(j*360/steps,v):torus(u,j*360/steps);
+        const q=byU?torus((j+1)*360/steps,v):torus(u,(j+1)*360/steps);
+        const depth=(p[2]+q[2])/2;
+        const strength=Math.min(.69,Math.max(.11,.32+depth/360));
+        s+=line(p,q,'#c7c1fc',.84,'stroke-opacity="'+fmt(strength)+'"');
+      }
+    }
+    for(let u=0;u<360;u+=15)wire(u,0,false);
+    for(let v=0;v<360;v+=30)wire(0,v,true);
+    return s;
+  }
+  // Only the two point markers change during interaction; the wireframe is static.
+  el('torusPlot').innerHTML='<g aria-hidden="true">'+torusBackground()+'</g><g id="torusMarkers"></g>';
+  function drawTorus(){
+    const i=4+2*pair;
+    el('torusMarkers').innerHTML=marked(torus(A[i],A[i+1]),torus(B[i],B[i+1]));
+    el('torusCap').textContent='내부 공간 · '+names[i]+', '+names[i+1];
+    el('torusPlot').setAttribute('aria-label',names[i]+', '+names[i+1]+' 투시도. A '+A[i]+'도, '+A[i+1]+'도. B '+B[i]+'도, '+B[i+1]+'도');
+    document.querySelectorAll('.pair-btn').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.pair)===pair)));
+  }
+  function mini(i){
+    let s='',ax,bx;
+    if(i>=4){
+      s='<circle cx="26" cy="15" r="10.6" fill="none" stroke="#9eaaa5" stroke-width="1.1"/>'+line([26,15],[38,15],'#b6c4bc');
+      ax=polar(26,15,10.6,A[i]);bx=polar(26,15,10.6,B[i]);
+    }else{
+      const [lo,hi]=bounds(i);
+      s=line([5,16],[47,16],'#9eaaa5');
+      ax=[7+(A[i]-lo)/(hi-lo)*38,16];bx=[7+(B[i]-lo)/(hi-lo)*38,16];
+    }
+    return s+shape(ax,'A',false,true)+shape(bx,'B',false,true);
+  }
+  const buttons=names.map((name,i)=>{
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='coord';btn.innerHTML='<span class="sym"></span><svg class="mini" viewBox="0 0 52 31" aria-hidden="true"></svg><span class="vals"></span>';
+    btn.querySelector('.sym').textContent=name;
+    btn.addEventListener('click',()=>{selected=i;if(i>=4)pair=Math.floor((i-4)/2);render();});
+    el('coordGrid').appendChild(btn);return btn;
+  });
+  function currentMode(key){
+    const p=presets[key];
+    return B.every((v,i)=>sameAt(i,v,i===p.index?p.value:A[i]));
+  }
+  function status(id,changed){
+    const tag=el(id);tag.textContent=changed?'서로 다른 점':'같은 점';tag.classList.toggle('diff',changed);
+  }
+  function render(){
+    drawSpace();drawTorus();
+    const changed=[];
+    names.forEach((name,i)=>{
+      const btn=buttons[i],different=!sameAt(i,A[i],B[i]);
+      if(different)changed.push(i);
+      btn.classList.toggle('changed',different);btn.setAttribute('aria-pressed',String(i===selected));
+      btn.setAttribute('aria-label',name+' 조절, A '+A[i]+unit(i)+', B '+B[i]+unit(i));
+      btn.querySelector('svg').innerHTML=mini(i);
+      btn.querySelector('.vals').textContent=A[i]+' / '+B[i];
+    });
+    const outer=changed.filter(i=>i<4),inner=changed.filter(i=>i>=4);
+    status('fourStatus',outer.length>0);status('tenStatus',changed.length>0);
+    document.querySelectorAll('.preset').forEach(btn=>btn.setAttribute('aria-pressed',String(currentMode(btn.dataset.mode))));
+    const [lo,hi,step]=bounds(selected),u=unit(selected),r=el('coordRange');
+    r.min=lo;r.max=hi;r.step=step;r.value=B[selected];r.setAttribute('aria-valuetext',B[selected]+u);
+    el('rangeLabel').textContent='B의 '+names[selected]+(selected===0?' · 시각':selected<4?' · 공간 위치':' · 내부 각도');
+    el('rangeBounds').textContent=lo+u+' ~ '+hi+u+'  /  A = '+A[selected]+u;
+    el('liveValue').textContent=B[selected]+u;
+    el('decrease').disabled=B[selected]<=lo;el('increase').disabled=B[selected]>=hi;
+    let msg;
+    if(!changed.length)msg='열 개의 좌표가 모두 일치합니다. 두 모형 모두 A와 B를 같은 점으로 표시합니다.';
+    else if(!outer.length)msg='두 점의 시각과 3차원 위치가 같습니다. 내부 좌표 '+inner.map(i=>names[i]).join(', ')+'에서 차이가 생겨 10차원 모형에서만 구별됩니다.';
+    else if(outer.length===1&&outer[0]===0&&!inner.length)msg='A와 B는 같은 공간 위치에 있지만 시각이 다릅니다. 두 모형 모두 서로 다른 사건으로 구별합니다.';
+    else msg='서로 다른 좌표는 '+changed.map(i=>names[i]).join(', ')+'입니다. 시간 또는 익숙한 공간 위치가 달라 두 모형 모두 A와 B를 구별합니다.';
+    if(selected>=4&&B[selected]===360)msg+=' 360°는 0°와 같은 위치입니다.';
+    el('feedback').textContent=msg;
+  }
+  function applyPreset(key){
+    const p=presets[key];A.forEach((v,i)=>B[i]=v);
+    B[p.index]=p.value;selected=p.index;pair=0;render();
+  }
+  document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>applyPreset(b.dataset.mode)));
+  document.querySelectorAll('.pair-btn').forEach(b=>b.addEventListener('click',()=>{
+    pair=Number(b.dataset.pair);
+    if(selected<4||Math.floor((selected-4)/2)!==pair)selected=4+pair*2;render();
+  }));
+  el('coordRange').addEventListener('input',e=>{B[selected]=Number(e.target.value);render();});
+  function nudge(sign){const [lo,hi,step]=bounds(selected);B[selected]=Math.max(lo,Math.min(hi,B[selected]+sign*step));render();}
+  el('decrease').addEventListener('click',()=>nudge(-1));
+  el('increase').addEventListener('click',()=>nudge(1));
+  document.querySelector('a[href="#notes"]').addEventListener('click',()=>{el('notes').open=true;});
+  applyPreset('inner');
+})();
+</script>
+</body>
+</html>
